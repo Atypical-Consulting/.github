@@ -35,6 +35,15 @@
       ],
       "dependencyDashboardApproval": true,
       "automerge": false
+    },
+    {
+      "description": "npm 12 refuses registry tarballs that declare bundleDependencies when it only updates the lockfile (npm/cli#9800), which blocks every Tailwind 4 repo. Regenerate lockfiles with npm 11 until that is fixed. Koine is left out because it pins npm 12 itself. No matchManagers on purpose: a grouped PR takes its constraints from its first update, which may not be an npm one.",
+      "matchRepositories": [
+        "!Atypical-Consulting/Koine"
+      ],
+      "constraints": {
+        "npm": "^11"
+      }
     }
   ],
   "lockFileMaintenance": {
